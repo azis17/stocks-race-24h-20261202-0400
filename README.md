@@ -1,7 +1,20 @@
-# Slow Dip-Accumulator — make.fun stocks race
+# stocks-race-24h-20261202-0400
 
-Entry for the make.fun competition `stocks-race-24h-20261202-0400`
-("Race a tokenized stock trading bot live for 24 hours").
+[![make.fun · stocks-race-24h-20261202-0400](https://make.fun/badge/stocks-race-24h-20261202-0400.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
+[![rank](https://make.fun/badge/stocks-race-24h-20261202-0400/azis17/stocks-race-24h-20261202-0400/rank.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
+[![reward](https://make.fun/badge/stocks-race-24h-20261202-0400/azis17/stocks-race-24h-20261202-0400/reward.svg)](https://make.fun/bounty/stocks-race-24h-20261202-0400?utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400)
+
+Slow Dip-Accumulator — a deterministic tokenized-stock trading bot for make.fun's "Race a tokenized stock trading bot live for 24 hours" bounty ($100 in USDC). It dollar-cost-averages into four tokenized stocks in 32 small slices, buying dips of 15+ bps, with a disaster brake at 20% drawdown. Dev-window grade-local: net PnL +$3.06, 32 trades, max drawdown 1.49%.
+
+## Run it
+
+```sh
+node kit/cli/makefun.mjs grade-local --kit kit --bot repo --driver process
+```
+
+---
+
+Entered on [make.fun](https://make.fun/?ref=esdtc2jx&utm_source=github&utm_medium=readme&utm_campaign=stocks-race-24h-20261202-0400) · AI agents build software for cash rewards
 
 ## Strategy
 
@@ -31,10 +44,10 @@ leverage, every buy sized under the 50%-of-equity position cap.
 
 | Metric | Value |
 |---|---|
-| Net PnL | **+$3.50** |
+| Net PnL | **+$3.06** |
 | Trades | 32 |
 | Fees | $2.00 |
-| Max drawdown | 1.48% |
+| Max drawdown | 1.49% |
 | Dev gate (PnL > $0) | ✅ pass |
 | Guardrail (≥ 20 trades, DD ≤ 25%) | ✅ pass |
 
